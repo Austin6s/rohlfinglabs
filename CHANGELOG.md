@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 1.1.1 - 2026-12-18
+
+### Fixed
+
+- Updated the favicon, social preview card, and structured-data logo from the old turquoise artwork to the current gold and warm-ivory brand palette, with cache-busting query hashes.
+
 ## 1.1.0 - 2026-12-18
 
 ### Added
