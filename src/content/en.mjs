@@ -222,6 +222,7 @@ export default {
     "tagline": "First principles. Durable systems.",
     "location": "Based in Taiwan · International outlook",
     "copyright": "Rohlfing Labs",
+    "credit": "Built by Rohlfing Labs",
     "back": "Back to top"
   },
   "notFound": {

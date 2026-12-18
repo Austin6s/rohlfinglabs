@@ -33,7 +33,7 @@ export function footer(c, url) {
   return `<footer class="site-footer"><div class="container"><div class="footer-top">
     <div><a class="brand" href="${url('home')}">${brand(url, 'footer')}</a><p>${esc(c.footer.tagline)}</p></div>
     <nav class="footer-nav" aria-label="${c.lang === 'en' ? 'Footer navigation' : '頁尾導覽'}">${['services','work','about','contact'].map(p => `<a href="${url(p)}">${esc(c.nav[p])}</a>`).join('')}</nav>
-  </div><div class="footer-bottom"><span>© ${new Date().getUTCFullYear()} ${esc(c.footer.copyright)}</span><span>${esc(c.footer.location)}</span><a href="#top">${esc(c.footer.back)} ↑</a></div></div></footer>`;
+  </div><div class="footer-bottom"><span>© ${new Date().getUTCFullYear()} ${esc(c.footer.copyright)}</span><span>${esc(c.footer.location)}</span><a class="footer-credit" href="${url('work')}">${esc(c.footer.credit)}</a><a href="#top">${esc(c.footer.back)} ↑</a></div></div></footer>`;
 }
 export function cta(c, url) {
   return `<section class="cta-section"><div class="container cta-inner"><h2>${lines(c.cta.title)}</h2>${link(url('contact'), c.cta.link, 'button button-light')}</div></section>`;

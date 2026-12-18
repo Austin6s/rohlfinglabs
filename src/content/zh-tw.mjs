@@ -222,6 +222,7 @@ export default {
     "tagline": "從第一原理出發，打造長久耐用的系統。",
     "location": "立足台灣・放眼國際",
     "copyright": "Rohlfing Labs",
+    "credit": "網站由 Rohlfing Labs 製作",
     "back": "回到頂端"
   }
 };
