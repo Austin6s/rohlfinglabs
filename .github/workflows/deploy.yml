@@ -3,6 +3,7 @@ name: Build and deploy GitHub Pages
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -11,8 +12,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
+  group: pages-${{ github.ref_type == 'tag' && 'production' || github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
 
 jobs:
   build:
@@ -22,10 +23,15 @@ jobs:
       pages: read
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
           node-version: 22
           package-manager-cache: false
+      - name: Verify release tag
+        if: github.ref_type == 'tag'
+        run: bash scripts/verify-release.sh
       - name: Build static website
         run: npm run build
         env:
@@ -37,16 +43,16 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || 'https://rohlfinglabs.com/' }}
           CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
       - name: Configure Pages
-        if: github.event_name != 'pull_request'
+        if: github.ref_type == 'tag'
         uses: actions/configure-pages@v5
       - name: Upload static site
-        if: github.event_name != 'pull_request'
+        if: github.ref_type == 'tag'
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.ref_type == 'tag'
     needs: build
     runs-on: ubuntu-latest
     permissions:

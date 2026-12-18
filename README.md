@@ -8,7 +8,7 @@ A bilingual, founder-led software, data, and AI engineering website. English is 
 
 - Website: **https://rohlfinglabs.com/**
 - Source: **https://github.com/Austin6s/rohlfinglabs**
-- Hosting: **GitHub Pages**, published by GitHub Actions from `main`. HTTPS is enforced.
+- Hosting: **GitHub Pages**, published by GitHub Actions from release tags. HTTPS is enforced.
 - Registrar and authoritative DNS: **Cloudflare**.
 - Public contact: **rohlfinglabs@gmail.com**.
 - Canonical hostname: **rohlfinglabs.com**; `www` points to GitHub Pages and redirects to the canonical hostname.
@@ -43,10 +43,12 @@ SITE_URL=https://example.com/project/ npm test
 
 ## Publish an update
 
-1. Make changes, run `npm test`, and review both languages in a browser.
-2. Commit and push `main` to the existing repository.
-3. Watch **Build and deploy GitHub Pages** in the Actions tab. It builds, checks, and uploads `dist/`, then deploys the artifact to Pages. Pull requests build and validate without publishing.
-4. Verify the production homepage, a Chinese interior page, the contact link, and an unknown URL. A failed workflow does not replace the last successful deployment.
+1. Run `npm test` and review both languages in a browser. For a release, set the version in `package.json`, record it in `CHANGELOG.md`, and commit.
+2. Push `main` and wait for **Build and deploy GitHub Pages** to pass on the release commit. This validates the build.
+3. The owner pushes the matching tag, for example `git push origin v1.0.0`. The tag run rebuilds, validates and deploys `dist/`.
+4. Verify the production homepage, a Chinese interior page, the contact link, and an unknown URL. A failed workflow leaves the last successful deployment serving.
+
+When switching to tagged releases, replace the `main` branch rule with a `v*` tag rule under **Settings → Environments → github-pages → Deployment branches and tags**. Keep **Settings → Pages → Source** set to **GitHub Actions** and leave the custom domain in place.
 
 The repository's publishing source is **GitHub Actions**, not branch-based publishing. `dist/` is generated and ignored by Git. The workflow uses the built-in `GITHUB_TOKEN`; no personal access token is needed in repository secrets.
 
