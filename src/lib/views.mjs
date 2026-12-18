@@ -59,6 +59,17 @@ export function home(c, url, config) {
     </div>
     ${workShowcase(c, url, projects)}
   </section>
+  <section class="section container concise-services" id="expertise">
+    ${sectionHeading(c.intro, url('services'))}
+    <div class="service-grid">
+      ${c.services.map(service => `<a class="service-card${service.featured ? ' service-card-featured' : ''}" href="${url('services')}#${service.id}" aria-labelledby="service-${service.id}">
+        <div class="service-card-top">${miniIcon(service.id)}${arrow()}</div>
+        <p class="service-tier">${esc(service.tier)}</p>
+        <h3 id="service-${service.id}">${esc(service.name)}</h3>
+        <p>${esc(service.text)}</p>
+      </a>`).join('')}
+    </div>
+  </section>
   <section class="mission-section" id="mission">
     <div class="container mission-grid">
       <div class="mission-lead">
@@ -73,17 +84,6 @@ export function home(c, url, config) {
       <ol class="principles">
         ${c.mission.principles.map(([heading, text]) => `<li><h3>${esc(heading)}</h3><p>${esc(text)}</p></li>`).join('')}
       </ol>
-    </div>
-  </section>
-  <section class="section container concise-services" id="expertise">
-    ${sectionHeading(c.intro, url('services'))}
-    <div class="service-grid">
-      ${c.services.map(service => `<a class="service-card${service.featured ? ' service-card-featured' : ''}" href="${url('services')}#${service.id}" aria-labelledby="service-${service.id}">
-        <div class="service-card-top">${miniIcon(service.id)}${arrow()}</div>
-        <p class="service-tier">${esc(service.tier)}</p>
-        <h3 id="service-${service.id}">${esc(service.name)}</h3>
-        <p>${esc(service.text)}</p>
-      </a>`).join('')}
     </div>
   </section>
   <section class="selected-work-section">
@@ -129,7 +129,7 @@ function sectionNav(items, heading) {
 
 export function services(c, url) {
   return `${pageIntro(c.servicesPage)}
-  ${sectionNav(c.services, c.lang === 'en' ? 'Service categories' : '服務項目')}
+  ${sectionNav(c.services, c.servicesPage.navLabel)}
   <div class="container service-details">
     ${c.services.map(service => `<section class="service-detail${service.featured ? ' service-detail-featured' : ''}" id="${service.id}" tabindex="-1">
       <div class="service-detail-heading">
@@ -173,7 +173,7 @@ export function work(c, url) {
           <ul class="scope-list">${project.scope.map(item => `<li>${esc(item)}</li>`).join('')}</ul>
           <ul class="project-technologies" aria-label="${esc(c.work.stack)}">${project.technologies.map(item => `<li>${esc(item)}</li>`).join('')}</ul>
           ${project.disclaimer ? `<p class="project-disclaimer">${esc(project.disclaimer)}</p>` : ''}
-          ${project.url ? link(project.url, project.link, 'text-link', true) : ''}
+          ${project.url ? link(project.url, project.link, 'text-link', true) : (project.disclaimer ? link(url('contact'), c.work.prototypeWalkthrough, 'text-link') : '')}
         </div>
       </article>`).join('')}
     </section>`).join('')}

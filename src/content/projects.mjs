@@ -63,8 +63,8 @@ const projects = [
       "description": "A Traditional Chinese and English website for a handmade cakesicle business in Taiwan, bringing product collections, celebration packages, and custom-order inquiries together.",
       "scope": [
         "Bilingual product and celebration-package catalog",
-        "Quick-order messages for LINE and Instagram",
-        "Responsive design with optimized product photography"
+        "One-tap pre-filled order messages for LINE and Instagram",
+        "Fast-loading mobile catalog with optimized product photography"
       ],
       "alt": "Cake on Stick English homepage showing handmade cakesicles",
       "link": "Visit Cake on Stick"
@@ -77,8 +77,8 @@ const projects = [
       "description": "為台灣手作蛋糕棒品牌打造的中英雙語網站，整合商品系列、慶祝活動套組與客製化訂購洽詢。",
       "scope": [
         "雙語商品與慶祝活動套組目錄",
-        "為 LINE 與 Instagram 準備訂購訊息",
-        "響應式設計與最佳化商品攝影"
+        "一鍵產生 LINE 與 Instagram 訂購訊息，客人不必重打品項",
+        "手機版面順暢，商品照片經壓縮最佳化、載入快速"
       ],
       "alt": "Cake on Stick 英文版首頁，展示手作蛋糕棒",
       "link": "瀏覽 Cake on Stick"
@@ -99,28 +99,28 @@ const projects = [
     ],
     "en": {
       "name": "La Varieta Sourcing",
-      "kind": "Business website",
+      "kind": "Static business website",
       "status": "Published website",
-      "summary": "An international sourcing business, clearly presented.",
-      "description": "A focused business website introducing sourcing services and giving international buyers a clear inquiry route.",
+      "summary": "Helping international buyers understand Taiwan sourcing services.",
+      "description": "A focused business website explaining what the business sources, how the process works, and how international buyers can get in touch directly.",
       "scope": [
-        "Service presentation",
-        "Responsive development",
-        "Direct inquiry journey"
+        "Clear positioning for international buyers",
+        "Fast static delivery across phone, tablet, and desktop",
+        "Direct inquiry route straight to the owner"
       ],
       "alt": "La Varieta Sourcing homepage",
       "link": "Visit La Varieta"
     },
     "zh-Hant": {
       "name": "La Varieta Sourcing",
-      "kind": "企業網站",
+      "kind": "企業形象靜態網站",
       "status": "已公開網站",
       "summary": "讓國際買家清楚認識台灣採購服務。",
-      "description": "介紹企業與採購服務，為國際買家提供清楚的洽詢管道。",
+      "description": "清楚說明採購品項與合作流程，讓國際買家能直接與負責人聯繫洽詢。",
       "scope": [
-        "企業與服務呈現",
-        "響應式開發",
-        "直接的洽詢流程"
+        "為國際買家量身整理的服務介紹",
+        "手機、平板與電腦皆載入迅速",
+        "直達負責人的清楚洽詢流程"
       ],
       "alt": "La Varieta Sourcing 網站首頁",
       "link": "瀏覽 La Varieta"
@@ -188,7 +188,7 @@ const projects = [
       "description": "An independent budgeting app for households managing accounts, transactions, and budgets across currencies.",
       "scope": [
         "Multi-currency accounts and budgets",
-        "Database-enforced balanced transactions",
+        "Accounting-grade double-entry accuracy where balances never drift",
         "Installable web application"
       ],
       "alt": "BudgetAnywhere landing page with a multi-currency sample household",
@@ -202,8 +202,8 @@ const projects = [
       "description": "自主開發的家庭預算管理應用程式，整合不同幣別的帳戶、交易與預算。",
       "scope": [
         "多幣別帳戶與預算",
-        "由資料庫確保分錄平衡",
-        "可安裝的網頁應用程式"
+        "複式記帳結構，確保每筆收支帳目精準不出錯",
+        "可安裝於手機與電腦的網頁應用程式"
       ],
       "alt": "BudgetAnywhere 首頁，展示多幣別家庭範例",
       "link": "探索 BudgetAnywhere"
