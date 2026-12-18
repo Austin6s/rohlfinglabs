@@ -431,6 +431,15 @@ html[lang="zh-Hant"] .hero h1 em { font-style: normal; }
 .mission-section { padding-block: var(--section-space); border-top: 1px solid var(--line); background: var(--shelf); }
 .mission-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
 .mission-lead h2 { margin-bottom: 18px; }
+.mission-pledge {
+  margin-top: 24px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--gold);
+  background: var(--paper);
+}
+.mission-pledge h3 { font-size: 16px; color: var(--accent); letter-spacing: 0; }
+.mission-pledge p { margin-top: 6px; color: var(--muted); font-size: 15px; }
 .principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2.1vw, 28px); list-style: none; padding: 0; margin: 0; counter-reset: principle; }
 .principles li { counter-increment: principle; padding: clamp(17px, 2.35vw, 30px); border: 1px solid var(--line); background: var(--paper); }
 .principles li::before { content: counter(principle, decimal-leading-zero); display: block; margin-bottom: 14px; color: var(--gold-text); font-size: 14px; font-weight: 700; letter-spacing: .12em; }
@@ -452,15 +461,27 @@ html[lang="zh-Hant"] .hero h1 em { font-style: normal; }
   border: 1px solid var(--line);
   transition: background-color .18s ease, border-color .18s ease;
 }
+.service-card-featured {
+  border-top: 2px solid var(--gold);
+  background: var(--shelf);
+}
 .service-card:hover { background: var(--panel); border-color: var(--edge); }
 .service-card-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: clamp(16px, 2.2vw, 24px);
+  margin-bottom: clamp(14px, 2vw, 20px);
+}
+.service-tier {
+  margin-bottom: 6px;
+  color: var(--gold-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
 }
 .service-icon { width: 39px; height: 39px; color: var(--accent); }
-.service-card p { margin-top: 10px; color: var(--muted); font-size: 16px; }
+.service-card p:not(.service-tier) { margin-top: 10px; color: var(--muted); font-size: 16px; }
 .selected-work-section { padding-block: var(--section-space); background: var(--shelf); border-block: 1px solid var(--line); }
 .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .featured-project a {
@@ -545,7 +566,29 @@ html[lang="zh-Hant"] .hero h1 em { font-style: normal; }
   padding-block: clamp(29px, 4.4vw, 62px);
   border-top: 1px solid var(--line);
 }
-.service-detail-heading .service-icon { margin-bottom: 14px; }
+.service-detail-featured { border-top: 2px solid var(--gold); }
+.service-detail-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.service-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  background: var(--shelf);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.service-badge.is-primary {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+  color: var(--gold-text);
+}
 .service-detail-heading .eyebrow { margin-bottom: 8px; }
 .service-detail h2 { font-size: clamp(28px, 3vw, 40px); }
 .service-detail-heading > p:last-child { margin-top: 12px; color: var(--muted); }
@@ -554,6 +597,15 @@ html[lang="zh-Hant"] .hero h1 em { font-style: normal; }
 .service-detail-content p { margin-top: 5px; color: var(--muted); }
 
 /* Work */
+.work-group + .work-group { margin-top: clamp(32px, 5vw, 64px); }
+.work-group-header {
+  padding-top: clamp(22px, 3.2vw, 40px);
+  padding-bottom: clamp(16px, 2.4vw, 28px);
+  border-top: 2px solid var(--gold);
+}
+.work-group-header .eyebrow { margin-bottom: 8px; }
+.work-group-header h2 { font-size: clamp(26px, 2.8vw, 38px); }
+.work-group-header .body-large { margin-top: 8px; max-width: 58ch; }
 .project {
   display: grid;
   column-gap: clamp(24px, 4.4vw, 62px);
@@ -562,7 +614,7 @@ html[lang="zh-Hant"] .hero h1 em { font-style: normal; }
   border-top: 1px solid var(--line);
 }
 .project-heading, .project-copy, .project-screenshot { min-width: 0; }
-.project-heading h2 { margin-block: 5px 9px; overflow-wrap: anywhere; }
+.project-heading h3 { font-size: clamp(26px, 2.8vw, 38px); margin-block: 5px 9px; overflow-wrap: anywhere; }
 .project-status {
   display: inline-block;
   padding: 3px 8px;

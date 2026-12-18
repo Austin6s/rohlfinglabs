@@ -13,31 +13,31 @@ export default {
   "menuClose": "Close menu",
   "meta": {
     "home": [
-      "First-Principles Software, Data & AI Engineering",
-      "Founder-led software, data, and AI engineering in Taiwan. Systems designed from first principles on durable foundations: websites, business applications, data platforms, and applied AI."
+      "Multilingual Websites, CMS, Data & AI Engineering",
+      "Founder-led engineering in Taiwan. Multilingual websites and CMS platforms built like real software—plus durable data architecture and production AI systems."
     ],
     "services": [
-      "Software, Data & Applied AI Services",
-      "Custom software, bilingual websites, data engineering, cloud architecture, and applied AI, engineered to be understood, maintained, and trusted."
+      "Multilingual Websites, CMS, Data & AI Services",
+      "Modern bilingual and multilingual websites with an easy-to-edit CMS, plus data platforms and production AI systems engineered with strict data sovereignty."
     ],
     "work": [
-      "Software, Websites & Publishing Projects",
-      "Explore Cake on Stick, BudgetAnywhere, business websites, and multilingual publishing: selected engineering work by Austin Rohlfing."
+      "Client Websites, CMS & Independent Products",
+      "Explore multilingual client websites, CMS platforms, and independent software products engineered by Austin Rohlfing."
     ],
     "about": [
       "About Austin Rohlfing",
-      "Meet Austin Rohlfing, the American software and data engineering professional in Taiwan behind Rohlfing Labs."
+      "Meet Austin Rohlfing, the American software and data engineer in Taiwan behind Rohlfing Labs."
     ],
     "contact": [
       "Start a Conversation",
-      "Discuss a website, software application, data challenge, or AI integration with Rohlfing Labs. Based in Taiwan, with an international outlook."
+      "Discuss a multilingual website, CMS, data platform, or applied AI system with Rohlfing Labs. Based in Taiwan, with an international outlook."
     ]
   },
-  "eyebrow": "Software, data & AI systems engineering",
+  "eyebrow": "Multilingual web systems, data & AI engineering",
   "hero": {
     "first": "First principles.",
     "emphasis": "Durable systems.",
-    "text": "Websites, software, data platforms, and AI. I design the core myself, use AI to build faster, and hand you a system you can understand.",
+    "text": "Multilingual websites and CMS platforms built like real software—plus data and AI systems where accuracy, security, and ownership matter.",
     "cta": "Discuss a project",
     "secondary": "See the work",
     "location": "Taiwan-based. International outlook.",
@@ -58,6 +58,8 @@ export default {
     "label": "How I work",
     "title": "Understand it first. Then build it.",
     "text": "I design and understand every core part of a system myself, starting from what your business needs. Only then do I use AI to build it faster. Nothing I deliver is a black box.",
+    "pledgeTitle": "Strict data sovereignty",
+    "pledgeText": "No client site, database, or AI request ever runs on Chinese servers or Chinese-made AI models.",
     "principles": [
       [
         "Design before building",
@@ -65,11 +67,11 @@ export default {
       ],
       [
         "AI executes, I decide",
-        "AI speeds up the building. The design, the decisions and the checking stay with me."
+        "AI speeds up the building. The design, the decisions, and the checking stay with me."
       ],
       [
         "Tested, not assumed",
-        "Money, rules and permissions run on tested code, never on an AI’s guess."
+        "Money, rules, and permissions run on tested code, never on an AI’s guess."
       ],
       [
         "No black boxes",
@@ -78,70 +80,74 @@ export default {
     ]
   },
   "intro": {
-    "title": "What we build",
+    "title": "What I build",
     "link": "Explore services"
   },
   "services": [
     {
       "id": "software",
-      "name": "Software & Web",
-      "text": "Websites and applications that make your business easier to run.",
-      "question": "A better experience for customers and teams.",
-      "detail": "From a bilingual business website to a custom internal tool, built to fit your workflow.",
+      "tier": "Primary focus",
+      "featured": true,
+      "name": "Multilingual Websites & CMS",
+      "text": "Modern bilingual and multilingual websites with a CMS your team can edit easily—engineered for speed, security, and years of reliable use.",
+      "question": "A multilingual site your team can run without a developer.",
+      "detail": "Built as real software—never fragile plugin stacks or black-box templates. Fast public pages, reviewed AI-assisted translation, and strict data sovereignty.",
       "items": [
         [
-          "Websites & CMS",
-          "Publish across languages and keep content easy to maintain."
+          "Multilingual publishing & CMS",
+          "Manage Traditional Chinese, English, and additional languages from one clean workflow, with AI-assisted translation and human review."
         ],
         [
-          "Custom applications",
-          "Portals, dashboards, and tools for everyday operations."
+          "Security & data sovereignty",
+          "Hosted outside China with no Chinese-made AI, clean access controls, and reliable backups—so you own your site and data."
         ],
         [
-          "Automation & care",
-          "Connect existing tools, with hosting and handover planned."
+          "Built to grow, easy handover",
+          "Fast static delivery, clear documentation, and modular foundations ready for custom tools or integrations later."
         ]
       ]
     },
     {
       "id": "data",
-      "name": "Data & Architecture",
-      "text": "Connected systems and reliable data for reporting and operations.",
-      "question": "Data your business can rely on.",
-      "detail": "Bring scattered information together in a platform your team can operate and trust.",
+      "tier": "Systems & data",
+      "name": "Data & Systems Architecture",
+      "text": "Governed data platforms, shared definitions, and custom operational tools—built for accuracy where quick generated code breaks down.",
+      "question": "One source of truth your business can actually trust.",
+      "detail": "Enterprise data discipline from Fortune 100 experience, applied to businesses ready to connect scattered systems and replace fragile spreadsheets.",
       "items": [
         [
-          "Platforms & architecture",
-          "Azure, Databricks, PostgreSQL, and lakehouse architecture."
+          "Platforms & lakehouse architecture",
+          "Databricks, Azure, Google Cloud, and PostgreSQL—designed for reliability and clear ownership."
         ],
         [
-          "Integration & pipelines",
-          "ETL / ELT with monitoring, recovery, and quality checks."
+          "Pipelines & data quality",
+          "ETL / ELT with automated checks, monitoring, and clean recovery when upstream data changes."
         ],
         [
-          "Models & governance",
-          "Shared definitions, clear ownership, and appropriate access."
+          "Semantic models & custom tools",
+          "Shared business definitions, strict permissions, and deterministic internal software for core workflows."
         ]
       ]
     },
     {
       "id": "ai",
-      "name": "Applied AI",
-      "text": "Document search, assisted translation, and useful workflow automation.",
-      "question": "AI with a clear job to do.",
-      "detail": "Prove a focused use case, define quality up front, and keep a person in charge where accuracy matters.",
+      "tier": "Production AI",
+      "name": "Applied & Production AI",
+      "text": "AI wired safely into real workflows—with clear boundaries, measured quality, and tested code in charge of rules and money.",
+      "question": "AI engineered for production, not just demos.",
+      "detail": "Focused AI capabilities with explicit access controls, human approval where accuracy matters, and evaluation before changes go live.",
       "items": [
         [
-          "Document intelligence",
-          "Search internal documents with RAG, sources, and access controls."
+          "Multilingual & content workflows",
+          "AI-assisted translation, glossary consistency, and structured editorial review built into your CMS."
         ],
         [
-          "Content & translation",
-          "Assist publishing and content processing with human review."
+          "Document search & on-demand insights",
+          "Grounded RAG search with citations and access controls, plus plain-language reporting over defined metrics."
         ],
         [
-          "Workflow integration",
-          "Add useful AI capabilities to your existing applications."
+          "Safe agent & workflow integration",
+          "Clear read/write boundaries, deterministic guardrails, and non-Chinese models you can audit and trust."
         ]
       ]
     }
@@ -149,7 +155,7 @@ export default {
   "servicesPage": {
     "label": "SERVICES",
     "title": "Sound engineering.\nSystems that last.",
-    "intro": "Software, data, and AI, designed as systems. Start with the problem you want to solve."
+    "intro": "Leading with multilingual websites and CMS platforms in Taiwan—backed by enterprise data and production AI engineering."
   },
   "selectedWork": {
     "title": "Selected projects",
@@ -160,7 +166,7 @@ export default {
     "title": "Engineering depth.\nPersonal attention.",
     "text": "Work directly with Austin Rohlfing, an American engineer in Taiwan with Fortune 100 experience. Clear scope, regular progress, and a practical handover.",
     "link": "Meet Austin",
-    "role": "Founder · Software & Data Engineering"
+    "role": "Founder · Software, Data & AI Engineering"
   },
   "about": {
     "label": "ABOUT ROHLFING LABS",
@@ -170,16 +176,17 @@ export default {
     "paragraphs": [
       "I’m Austin, an American software and data engineer based in Taiwan. I founded Rohlfing Labs on one conviction: systems should be understood and designed from first principles, on foundations built to last.",
       "At Nationwide Mutual Insurance, I was a Senior Software Engineer and Lead ETL Developer. At Veterinary Practice Partners, my work included Databricks platform architecture, governance, and event-driven systems.",
-      "That discipline shapes every project: understand the problem, choose the simplest sound design, test it, and document it. I design and understand each core function myself first, and only then use AI to carry out the work. Design, judgment, and testing stay with me, so I can explain every part of what I deliver. You work directly with me, from the first conversation through delivery."
+      "Today I bring that discipline to organizations in Taiwan and beyond—starting with fast, maintainable multilingual websites and CMS platforms, alongside custom data architecture, applied AI, and independent software products built in my own lab.",
+      "I design and understand each core function myself first, and only then use AI to carry out the work. Design, judgment, and testing stay with me, and no client data ever touches Chinese servers or Chinese-made AI. You work directly with me from first conversation through handover."
     ],
     "background": "Engineering background",
     "skills": [
-      "Microsoft Azure & Databricks",
+      "Multilingual websites & Payload CMS",
+      "Microsoft Azure, Google Cloud & Databricks",
       "PostgreSQL, SQL & Python",
-      "ETL / ELT & data integration",
-      "Data quality & governance",
-      "Web applications & multilingual CMS",
-      "Applied AI & information retrieval"
+      "ETL / ELT, data quality & governance",
+      "Deterministic web & software engineering",
+      "Applied AI, retrieval & evaluation"
     ],
     "ranking": {
       "text": "Nationwide is ranked No. 69 on the 2026 Fortune 500, published by Fortune.",
@@ -189,10 +196,24 @@ export default {
   },
   "work": {
     "title": "Selected projects",
-    "intro": "Products, websites, and prototypes by Austin Rohlfing, including work before Rohlfing Labs.",
+    "intro": "Multilingual websites and CMS platforms for clients, alongside independent software products built in the Rohlfing Labs workshop.",
     "index": "Jump to a project",
     "stack": "Technologies",
-    "prototypeScreenshot": "Screenshot of the prototype"
+    "prototypeScreenshot": "Screenshot of the prototype",
+    "groups": {
+      "client": {
+        "id": "client-work",
+        "label": "Client work",
+        "title": "Websites & Multilingual CMS",
+        "intro": "Public websites and publishing systems built for organizations and businesses in Taiwan."
+      },
+      "lab": {
+        "id": "labs-products",
+        "label": "Rohlfing Labs",
+        "title": "Independent Products",
+        "intro": "Software products I engineer independently—proving architectures, deterministic engines, and applied AI in real use."
+      }
+    }
   },
   "contact": {
     "title": "Let’s talk.",

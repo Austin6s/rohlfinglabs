@@ -65,6 +65,10 @@ export function home(c, url, config) {
         ${label(c.mission.label)}
         <h2>${esc(c.mission.title)}</h2>
         <p class="body-large">${esc(c.mission.text)}</p>
+        <div class="mission-pledge">
+          <h3>${esc(c.mission.pledgeTitle)}</h3>
+          <p>${esc(c.mission.pledgeText)}</p>
+        </div>
       </div>
       <ol class="principles">
         ${c.mission.principles.map(([heading, text]) => `<li><h3>${esc(heading)}</h3><p>${esc(text)}</p></li>`).join('')}
@@ -74,8 +78,9 @@ export function home(c, url, config) {
   <section class="section container concise-services" id="expertise">
     ${sectionHeading(c.intro, url('services'))}
     <div class="service-grid">
-      ${c.services.map(service => `<a class="service-card" href="${url('services')}#${service.id}" aria-labelledby="service-${service.id}">
+      ${c.services.map(service => `<a class="service-card${service.featured ? ' service-card-featured' : ''}" href="${url('services')}#${service.id}" aria-labelledby="service-${service.id}">
         <div class="service-card-top">${miniIcon(service.id)}${arrow()}</div>
+        <p class="service-tier">${esc(service.tier)}</p>
         <h3 id="service-${service.id}">${esc(service.name)}</h3>
         <p>${esc(service.text)}</p>
       </a>`).join('')}
@@ -126,9 +131,9 @@ export function services(c, url) {
   return `${pageIntro(c.servicesPage)}
   ${sectionNav(c.services, c.lang === 'en' ? 'Service categories' : '服務項目')}
   <div class="container service-details">
-    ${c.services.map(service => `<section class="service-detail" id="${service.id}" tabindex="-1">
+    ${c.services.map(service => `<section class="service-detail${service.featured ? ' service-detail-featured' : ''}" id="${service.id}" tabindex="-1">
       <div class="service-detail-heading">
-        ${miniIcon(service.id)}
+        <div class="service-detail-top">${miniIcon(service.id)}<span class="service-badge${service.featured ? ' is-primary' : ''}">${esc(service.tier)}</span></div>
         ${label(service.name)}
         <h2>${esc(service.question)}</h2>
         <p>${esc(service.detail)}</p>
@@ -142,26 +147,36 @@ export function services(c, url) {
 
 export function work(c, url) {
   const projects = localizedProjects(c.lang);
+  const groups = ['client', 'lab']
+    .map(key => ({ ...c.work.groups[key], items: projects.filter(p => p.category === key) }))
+    .filter(group => group.items.length > 0);
   return `${pageIntro(c.work)}${sectionNav(projects, c.work.index)}
   <div class="container projects">
-    ${projects.map(project => `<article class="project" id="${project.id}" tabindex="-1">
-      <div class="project-heading">
-        <p class="project-kind">${esc(project.kind)}</p>
-        <h2>${esc(project.name)}</h2>
-        <p class="project-status">${esc(project.status)}</p>
+    ${groups.map(group => `<section class="work-group" id="${group.id}" tabindex="-1">
+      <div class="work-group-header">
+        ${label(group.label)}
+        <h2>${esc(group.title)}</h2>
+        <p class="body-large">${esc(group.intro)}</p>
       </div>
-      <figure class="project-screenshot">
-        ${screenshot(project, url, '(max-width: 760px) 92vw, (max-width: 1391px) 49vw, 680px')}
-        ${project.disclaimer ? `<figcaption>${esc(c.work.prototypeScreenshot)}</figcaption>` : ''}
-      </figure>
-      <div class="project-copy">
-        <p class="project-description">${esc(project.description)}</p>
-        <ul class="scope-list">${project.scope.map(item => `<li>${esc(item)}</li>`).join('')}</ul>
-        <ul class="project-technologies" aria-label="${esc(c.work.stack)}">${project.technologies.map(item => `<li>${esc(item)}</li>`).join('')}</ul>
-        ${project.disclaimer ? `<p class="project-disclaimer">${esc(project.disclaimer)}</p>` : ''}
-        ${project.url ? link(project.url, project.link, 'text-link', true) : ''}
-      </div>
-    </article>`).join('')}
+      ${group.items.map(project => `<article class="project" id="${project.id}" tabindex="-1">
+        <div class="project-heading">
+          <p class="project-kind">${esc(project.kind)}</p>
+          <h3>${esc(project.name)}</h3>
+          <p class="project-status">${esc(project.status)}</p>
+        </div>
+        <figure class="project-screenshot">
+          ${screenshot(project, url, '(max-width: 760px) 92vw, (max-width: 1391px) 49vw, 680px')}
+          ${project.disclaimer ? `<figcaption>${esc(c.work.prototypeScreenshot)}</figcaption>` : ''}
+        </figure>
+        <div class="project-copy">
+          <p class="project-description">${esc(project.description)}</p>
+          <ul class="scope-list">${project.scope.map(item => `<li>${esc(item)}</li>`).join('')}</ul>
+          <ul class="project-technologies" aria-label="${esc(c.work.stack)}">${project.technologies.map(item => `<li>${esc(item)}</li>`).join('')}</ul>
+          ${project.disclaimer ? `<p class="project-disclaimer">${esc(project.disclaimer)}</p>` : ''}
+          ${project.url ? link(project.url, project.link, 'text-link', true) : ''}
+        </div>
+      </article>`).join('')}
+    </section>`).join('')}
   </div>${cta(c, url)}`;
 }
 
