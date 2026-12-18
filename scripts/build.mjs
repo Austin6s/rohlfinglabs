@@ -23,7 +23,7 @@ export async function build() {
   await mkdir(output, { recursive: true });
   await cp(path.join(root, 'public'), output, { recursive: true });
   const absolute = (page, locale) => new URL(route(page, locale), site).href;
-  const versioned = ['site.css', 'theme.js', 'site.js', 'project-reel.js'];
+  const versioned = ['site.css', 'theme.js', 'site.js', 'project-reel.js', 'favicon.svg', 'favicon.png', 'social-card.png'];
   const assetVersions = new Map(await Promise.all(versioned.map(async file => {
     const asset = `assets/${file}`;
     const data = await readFile(path.join(output, asset));
@@ -62,9 +62,10 @@ export async function build() {
 <title>${esc(fullTitle)}</title><meta name="description" content="${esc(description)}">
 ${is404 ? '<meta name="robots" content="noindex, follow">' : `<link rel="canonical" href="${esc(canonical)}">${Object.entries(locales).map(([key,value])=>`<link rel="alternate" hreflang="${value.lang}" href="${esc(absolute(page,key))}">`).join('')}<link rel="alternate" hreflang="x-default" href="${esc(absolute(page,'en'))}">`}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Rohlfing Labs"><meta property="og:title" content="${esc(fullTitle)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(canonical)}"><meta property="og:locale" content="${c.locale}"><meta property="og:locale:alternate" content="${locale === 'en' ? zh.locale : en.locale}">
-<meta property="og:image" content="${esc(new URL('assets/social-card.png',site).href)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rohlfing Labs — First principles. Durable systems.">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(fullTitle)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(new URL('assets/social-card.png',site).href)}">
+<meta property="og:image" content="${esc(new URL(`assets/social-card.png?v=${assetVersions.get('assets/social-card.png')}`,site).href)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Rohlfing Labs — First principles. Durable systems.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(fullTitle)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${esc(new URL(`assets/social-card.png?v=${assetVersions.get('assets/social-card.png')}`,site).href)}">
 <link rel="icon" href="${url.asset('assets/favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="${url.asset('assets/favicon.png')}" type="image/png" sizes="64x64">
 <link rel="preload" href="${url.asset('assets/manrope-latin.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${url.asset('assets/site.css')}">
 <script type="application/ld+json">${JSON.stringify(json).replaceAll('<','\\u003c')}</script>
